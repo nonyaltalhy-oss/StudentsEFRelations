@@ -1,0 +1,61 @@
+﻿@model StudentsEFRelations.Models.Student
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Create New Student</h2>
+    <hr />
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Student Name</label>
+            <input asp-for="Name" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Major</label>
+            <select asp-for="MajorId" class="form-select" asp-items="ViewBag.Majors">
+                <option value="">-- Select Major --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mentor (Supervisor)</label>
+            <select asp-for="MentorId" class="form-select" asp-items="ViewBag.Mentors">
+                <option value="">-- None --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phoneNumber" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <input type="text" name="address" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Register Courses</label>
+            <div class="border p-3 rounded bg-light">
+                @foreach (var course in ViewBag.Courses as IEnumerable<StudentsEFRelations.Models.Course>)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="selectedCourses" value="@course.CourseId" id="course_@course.CourseId">
+                        <label class="form-check-label" 漏洞 for="course_@course.CourseId">
+                            @course.Title (@course.Type)
+                        </label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">Save Student</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
